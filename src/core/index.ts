@@ -4,3 +4,4 @@ export * from './rng';
 export * from './triage';
 export * from './trace';
 export * from './jql';
+export * from './temporalTrace';

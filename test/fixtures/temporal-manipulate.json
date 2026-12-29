@@ -1,0 +1,4295 @@
+{
+ "kind": "temporal-llm",
+ "version": "retrace-temporal/1",
+ "operation": "manipulate_time",
+ "label": null,
+ "seed": 1337,
+ "checkpointHash": "a32cd6979ad10214ed8b0aebd09f5249a2f613f37ab0af26ef3b353484ab8939",
+ "weightsHash": "db348b2cd42eb38b05c8a0864558adafb207fcee9c54b863c46fb2326184c0ed",
+ "inputHash": "6afbb12bca83d7f37847084ae6657e73fc901064b60332ee3139049bbff8bc6a",
+ "steps": [
+  {
+   "index": 0,
+   "name": "provenance",
+   "input": null,
+   "output": {
+    "traceKind": "temporal-llm",
+    "traceVersion": "retrace-temporal/1",
+    "emitterVersion": "timellm-trace/1",
+    "checkpoint": {
+     "path": "step_0000060.pt",
+     "sha256": "a32cd6979ad10214ed8b0aebd09f5249a2f613f37ab0af26ef3b353484ab8939",
+     "step": 60,
+     "trained": true
+    },
+    "weightsSha256": "db348b2cd42eb38b05c8a0864558adafb207fcee9c54b863c46fb2326184c0ed",
+    "modelConfig": {
+     "vocab_size": 49152,
+     "hidden_size": 64,
+     "num_layers": 2,
+     "num_heads": 4,
+     "n_kv_heads": 2,
+     "intermediate_size": 128,
+     "max_seq_len": 128,
+     "rope_theta": "10000.0",
+     "rms_norm_eps": "1e-05",
+     "tie_embeddings": true,
+     "bias": false,
+     "init_std": "0.02",
+     "sliding_window": null,
+     "global_attention_every": 0,
+     "attn_backend": "math",
+     "activation_checkpointing": false,
+     "use_temporal_embedding": true,
+     "num_time_steps": 64,
+     "temporal_table": "learned",
+     "temporal_inject": "gated",
+     "use_temporal_projection": true,
+     "temporal_subspace_dim": 16,
+     "use_state_update": true,
+     "state_dim": 32
+    },
+    "seed": 1337,
+    "device": "cpu",
+    "dtype": "float32",
+    "tokenizer": "HuggingFaceTB/SmolLM2-135M",
+    "quantization": {
+     "method": "round-half-away-from-zero",
+     "decimals": 4,
+     "tensorDigest": "sha256(int32le bytes, C order, with dtype/shape/scale header)"
+    },
+    "attentionTopK": 3,
+    "torchVersion": "2.16.0+cpu",
+    "clock": "model time-step ids (no wall-clock time is recorded or hashed)"
+   },
+   "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "e65a69d624b3e39fa560e5de6cf41b00025f1174dd42bf07cda5b78f6d8acaad"
+  },
+  {
+   "index": 1,
+   "name": "input",
+   "input": {
+    "operation": "manipulate_time",
+    "label": null
+   },
+   "output": {
+    "encodingMode": "future",
+    "timeline": [
+     {
+      "id": "rain",
+      "name": null,
+      "input_index": 0,
+      "time": 12,
+      "time_id": 12,
+      "text": "Heavy rain fell."
+     },
+     {
+      "id": "road",
+      "name": null,
+      "input_index": 2,
+      "time": 14,
+      "time_id": 14,
+      "text": "The road closed."
+     },
+     {
+      "id": "river",
+      "name": null,
+      "input_index": 1,
+      "time": 15,
+      "time_id": 15,
+      "text": "The river rose."
+     }
+    ],
+    "tokenIds": [
+     0,
+     3681,
+     14940,
+     5249,
+     6641,
+     30,
+     0,
+     504,
+     3398,
+     6370,
+     30,
+     0,
+     504,
+     4626,
+     8739,
+     30,
+     0
+    ],
+    "timeIds": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     14,
+     14,
+     14,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15,
+     15,
+     16
+    ],
+    "tenseIds": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "futureTimeId": 16,
+    "eventSpans": {
+     "0": [
+      1,
+      6
+     ],
+     "1": [
+      7,
+      11
+     ],
+     "2": [
+      12,
+      16
+     ]
+    }
+   },
+   "prevHash": "e65a69d624b3e39fa560e5de6cf41b00025f1174dd42bf07cda5b78f6d8acaad",
+   "hash": "2bdd042873d206fc1d1c22924c137c7505186b3376dd9c0caf08bac383c79243"
+  },
+  {
+   "index": 2,
+   "name": "temporal-embedding",
+   "input": {
+    "timeIds": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     14,
+     14,
+     14,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15,
+     15,
+     16
+    ],
+    "tenseIds": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "output": {
+    "tokenEmbedding": {
+     "sha256": "851b267a00bfe1dd5446d97fdd158e0b2710ac12eec69f4b2939472d122326c6",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -952,
+      "max": 849,
+      "mean": 68,
+      "absMean": 253
+     }
+    },
+    "temporalVector": {
+     "sha256": "cf863dc20c2ab0a68422e58f513ebc71180da47faee02d6737a6b5fe6b4a692d",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -17875,
+      "max": 20238,
+      "mean": 4183,
+      "absMean": 7189
+     }
+    },
+    "residualWithTime": {
+     "sha256": "2a0124dc19877bea721837f573ecf2858d53235e6a22f4898d68a714fab66901",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -8901,
+      "max": 10895,
+      "mean": 2161,
+      "absMean": 3662
+     }
+    }
+   },
+   "prevHash": "2bdd042873d206fc1d1c22924c137c7505186b3376dd9c0caf08bac383c79243",
+   "hash": "654876ae90c9e53c5f18890abfc2cde60220f598fe2f88cd67515a7fb4213971"
+  },
+  {
+   "index": 3,
+   "name": "layer-0-attention",
+   "input": {
+    "layer": 0
+   },
+   "output": {
+    "numHeads": 4,
+    "seqLen": 17,
+    "window": null,
+    "topK": 3,
+    "map": {
+     "sha256": "242ca2d17e9adaa154776ff0d322dc0868f9e51c47f61b0631c16370091c14d4",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       4,
+       17,
+       17
+      ],
+      "count": 1156,
+      "min": 0,
+      "max": 10000,
+      "mean": 588,
+      "absMean": 588
+     }
+    },
+    "heads": [
+     {
+      "head": 0,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5100
+         },
+         {
+          "key": 1,
+          "weight": 4900
+         }
+        ],
+        "entropy": 6929
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3476
+         },
+         {
+          "key": 1,
+          "weight": 3348
+         },
+         {
+          "key": 2,
+          "weight": 3176
+         }
+        ],
+        "entropy": 10979
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2622
+         },
+         {
+          "key": 1,
+          "weight": 2529
+         },
+         {
+          "key": 3,
+          "weight": 2462
+         }
+        ],
+        "entropy": 13857
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2086
+         },
+         {
+          "key": 1,
+          "weight": 2027
+         },
+         {
+          "key": 3,
+          "weight": 1983
+         }
+        ],
+        "entropy": 16091
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 5,
+          "weight": 1734
+         },
+         {
+          "key": 0,
+          "weight": 1719
+         },
+         {
+          "key": 1,
+          "weight": 1670
+         }
+        ],
+        "entropy": 17913
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1479
+         },
+         {
+          "key": 0,
+          "weight": 1476
+         },
+         {
+          "key": 5,
+          "weight": 1467
+         }
+        ],
+        "entropy": 19454
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1290
+         },
+         {
+          "key": 7,
+          "weight": 1289
+         },
+         {
+          "key": 5,
+          "weight": 1285
+         }
+        ],
+        "entropy": 20789
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1154
+         },
+         {
+          "key": 7,
+          "weight": 1150
+         },
+         {
+          "key": 5,
+          "weight": 1150
+         }
+        ],
+        "entropy": 21967
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1044
+         },
+         {
+          "key": 7,
+          "weight": 1040
+         },
+         {
+          "key": 5,
+          "weight": 1039
+         }
+        ],
+        "entropy": 23020
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 6,
+          "weight": 956
+         },
+         {
+          "key": 7,
+          "weight": 954
+         },
+         {
+          "key": 5,
+          "weight": 945
+         }
+        ],
+        "entropy": 23971
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 0,
+          "weight": 870
+         },
+         {
+          "key": 7,
+          "weight": 865
+         },
+         {
+          "key": 6,
+          "weight": 861
+         }
+        ],
+        "entropy": 24842
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 7,
+          "weight": 795
+         },
+         {
+          "key": 10,
+          "weight": 792
+         },
+         {
+          "key": 6,
+          "weight": 791
+         }
+        ],
+        "entropy": 25644
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 10,
+          "weight": 742
+         },
+         {
+          "key": 5,
+          "weight": 741
+         },
+         {
+          "key": 6,
+          "weight": 738
+         }
+        ],
+        "entropy": 26385
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 5,
+          "weight": 704
+         },
+         {
+          "key": 6,
+          "weight": 698
+         },
+         {
+          "key": 10,
+          "weight": 693
+         }
+        ],
+        "entropy": 27074
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 6,
+          "weight": 663
+         },
+         {
+          "key": 5,
+          "weight": 663
+         },
+         {
+          "key": 7,
+          "weight": 657
+         }
+        ],
+        "entropy": 27717
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 16,
+          "weight": 638
+         },
+         {
+          "key": 7,
+          "weight": 621
+         },
+         {
+          "key": 10,
+          "weight": 617
+         }
+        ],
+        "entropy": 28321
+       }
+      ]
+     },
+     {
+      "head": 1,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5066
+         },
+         {
+          "key": 1,
+          "weight": 4934
+         }
+        ],
+        "entropy": 6931
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3413
+         },
+         {
+          "key": 1,
+          "weight": 3370
+         },
+         {
+          "key": 2,
+          "weight": 3218
+         }
+        ],
+        "entropy": 10983
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2569
+         },
+         {
+          "key": 3,
+          "weight": 2541
+         },
+         {
+          "key": 1,
+          "weight": 2499
+         }
+        ],
+        "entropy": 13859
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2095
+         },
+         {
+          "key": 4,
+          "weight": 2044
+         },
+         {
+          "key": 3,
+          "weight": 2005
+         }
+        ],
+        "entropy": 16087
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1794
+         },
+         {
+          "key": 5,
+          "weight": 1789
+         },
+         {
+          "key": 1,
+          "weight": 1657
+         }
+        ],
+        "entropy": 17900
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1572
+         },
+         {
+          "key": 6,
+          "weight": 1506
+         },
+         {
+          "key": 5,
+          "weight": 1483
+         }
+        ],
+        "entropy": 19438
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1376
+         },
+         {
+          "key": 7,
+          "weight": 1302
+         },
+         {
+          "key": 1,
+          "weight": 1294
+         }
+        ],
+        "entropy": 20776
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1202
+         },
+         {
+          "key": 1,
+          "weight": 1157
+         },
+         {
+          "key": 7,
+          "weight": 1143
+         }
+        ],
+        "entropy": 21963
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1068
+         },
+         {
+          "key": 1,
+          "weight": 1031
+         },
+         {
+          "key": 7,
+          "weight": 1013
+         }
+        ],
+        "entropy": 23020
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 0,
+          "weight": 980
+         },
+         {
+          "key": 5,
+          "weight": 941
+         },
+         {
+          "key": 10,
+          "weight": 937
+         }
+        ],
+        "entropy": 23969
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 6,
+          "weight": 875
+         },
+         {
+          "key": 5,
+          "weight": 872
+         },
+         {
+          "key": 7,
+          "weight": 871
+         }
+        ],
+        "entropy": 24839
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 6,
+          "weight": 810
+         },
+         {
+          "key": 7,
+          "weight": 807
+         },
+         {
+          "key": 0,
+          "weight": 805
+         }
+        ],
+        "entropy": 25638
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 7,
+          "weight": 752
+         },
+         {
+          "key": 6,
+          "weight": 750
+         },
+         {
+          "key": 0,
+          "weight": 747
+         }
+        ],
+        "entropy": 26381
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 7,
+          "weight": 701
+         },
+         {
+          "key": 6,
+          "weight": 695
+         },
+         {
+          "key": 0,
+          "weight": 693
+         }
+        ],
+        "entropy": 27073
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 10,
+          "weight": 654
+         },
+         {
+          "key": 7,
+          "weight": 654
+         },
+         {
+          "key": 6,
+          "weight": 649
+         }
+        ],
+        "entropy": 27719
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 16,
+          "weight": 652
+         },
+         {
+          "key": 7,
+          "weight": 616
+         },
+         {
+          "key": 6,
+          "weight": 613
+         }
+        ],
+        "entropy": 28323
+       }
+      ]
+     },
+     {
+      "head": 2,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5130
+         },
+         {
+          "key": 1,
+          "weight": 4870
+         }
+        ],
+        "entropy": 6928
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3512
+         },
+         {
+          "key": 1,
+          "weight": 3370
+         },
+         {
+          "key": 2,
+          "weight": 3118
+         }
+        ],
+        "entropy": 10974
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2623
+         },
+         {
+          "key": 1,
+          "weight": 2562
+         },
+         {
+          "key": 3,
+          "weight": 2424
+         }
+        ],
+        "entropy": 13856
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2070
+         },
+         {
+          "key": 1,
+          "weight": 2037
+         },
+         {
+          "key": 3,
+          "weight": 1990
+         }
+        ],
+        "entropy": 16091
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 5,
+          "weight": 1765
+         },
+         {
+          "key": 0,
+          "weight": 1693
+         },
+         {
+          "key": 3,
+          "weight": 1661
+         }
+        ],
+        "entropy": 17912
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1547
+         },
+         {
+          "key": 5,
+          "weight": 1526
+         },
+         {
+          "key": 0,
+          "weight": 1446
+         }
+        ],
+        "entropy": 19444
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1361
+         },
+         {
+          "key": 7,
+          "weight": 1330
+         },
+         {
+          "key": 5,
+          "weight": 1327
+         }
+        ],
+        "entropy": 20773
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1202
+         },
+         {
+          "key": 7,
+          "weight": 1192
+         },
+         {
+          "key": 5,
+          "weight": 1155
+         }
+        ],
+        "entropy": 21953
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 7,
+          "weight": 1073
+         },
+         {
+          "key": 6,
+          "weight": 1066
+         },
+         {
+          "key": 8,
+          "weight": 1045
+         }
+        ],
+        "entropy": 23012
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 10,
+          "weight": 989
+         },
+         {
+          "key": 7,
+          "weight": 953
+         },
+         {
+          "key": 8,
+          "weight": 946
+         }
+        ],
+        "entropy": 23968
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 11,
+          "weight": 932
+         },
+         {
+          "key": 10,
+          "weight": 870
+         },
+         {
+          "key": 5,
+          "weight": 836
+         }
+        ],
+        "entropy": 24840
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 11,
+          "weight": 867
+         },
+         {
+          "key": 12,
+          "weight": 859
+         },
+         {
+          "key": 10,
+          "weight": 797
+         }
+        ],
+        "entropy": 25632
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 12,
+          "weight": 794
+         },
+         {
+          "key": 11,
+          "weight": 791
+         },
+         {
+          "key": 13,
+          "weight": 776
+         }
+        ],
+        "entropy": 26372
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 12,
+          "weight": 735
+         },
+         {
+          "key": 13,
+          "weight": 728
+         },
+         {
+          "key": 11,
+          "weight": 726
+         }
+        ],
+        "entropy": 27061
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 15,
+          "weight": 682
+         },
+         {
+          "key": 14,
+          "weight": 680
+         },
+         {
+          "key": 12,
+          "weight": 676
+         }
+        ],
+        "entropy": 27708
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 8,
+          "weight": 604
+         },
+         {
+          "key": 10,
+          "weight": 601
+         },
+         {
+          "key": 15,
+          "weight": 599
+         }
+        ],
+        "entropy": 28331
+       }
+      ]
+     },
+     {
+      "head": 3,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5007
+         },
+         {
+          "key": 1,
+          "weight": 4993
+         }
+        ],
+        "entropy": 6931
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3382
+         },
+         {
+          "key": 1,
+          "weight": 3341
+         },
+         {
+          "key": 2,
+          "weight": 3277
+         }
+        ],
+        "entropy": 10985
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2583
+         },
+         {
+          "key": 3,
+          "weight": 2540
+         },
+         {
+          "key": 1,
+          "weight": 2481
+         }
+        ],
+        "entropy": 13859
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2117
+         },
+         {
+          "key": 4,
+          "weight": 2037
+         },
+         {
+          "key": 1,
+          "weight": 1999
+         }
+        ],
+        "entropy": 16087
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 5,
+          "weight": 1784
+         },
+         {
+          "key": 0,
+          "weight": 1772
+         },
+         {
+          "key": 1,
+          "weight": 1687
+         }
+        ],
+        "entropy": 17904
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1542
+         },
+         {
+          "key": 0,
+          "weight": 1468
+         },
+         {
+          "key": 5,
+          "weight": 1466
+         }
+        ],
+        "entropy": 19449
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 7,
+          "weight": 1330
+         },
+         {
+          "key": 6,
+          "weight": 1317
+         },
+         {
+          "key": 5,
+          "weight": 1264
+         }
+        ],
+        "entropy": 20787
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1164
+         },
+         {
+          "key": 7,
+          "weight": 1160
+         },
+         {
+          "key": 8,
+          "weight": 1155
+         }
+        ],
+        "entropy": 21965
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 6,
+          "weight": 1062
+         },
+         {
+          "key": 5,
+          "weight": 1047
+         },
+         {
+          "key": 7,
+          "weight": 1040
+         }
+        ],
+        "entropy": 23018
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 10,
+          "weight": 990
+         },
+         {
+          "key": 6,
+          "weight": 982
+         },
+         {
+          "key": 5,
+          "weight": 957
+         }
+        ],
+        "entropy": 23961
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 11,
+          "weight": 887
+         },
+         {
+          "key": 7,
+          "weight": 865
+         },
+         {
+          "key": 8,
+          "weight": 860
+         }
+        ],
+        "entropy": 24843
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 11,
+          "weight": 827
+         },
+         {
+          "key": 12,
+          "weight": 817
+         },
+         {
+          "key": 10,
+          "weight": 803
+         }
+        ],
+        "entropy": 25643
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 11,
+          "weight": 771
+         },
+         {
+          "key": 12,
+          "weight": 759
+         },
+         {
+          "key": 10,
+          "weight": 753
+         }
+        ],
+        "entropy": 26382
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 11,
+          "weight": 724
+         },
+         {
+          "key": 12,
+          "weight": 719
+         },
+         {
+          "key": 13,
+          "weight": 694
+         }
+        ],
+        "entropy": 27068
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 12,
+          "weight": 677
+         },
+         {
+          "key": 11,
+          "weight": 674
+         },
+         {
+          "key": 13,
+          "weight": 659
+         }
+        ],
+        "entropy": 27710
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 16,
+          "weight": 671
+         },
+         {
+          "key": 10,
+          "weight": 605
+         },
+         {
+          "key": 6,
+          "weight": 601
+         }
+        ],
+        "entropy": 28322
+       }
+      ]
+     }
+    ],
+    "output": {
+     "sha256": "564afe6d60dac0c0bec98653890f6cc84fb161bb4013d0453d8fa91909f92d4d",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -6478,
+      "max": 6251,
+      "mean": 2046,
+      "absMean": 3695
+     }
+    }
+   },
+   "prevHash": "654876ae90c9e53c5f18890abfc2cde60220f598fe2f88cd67515a7fb4213971",
+   "hash": "5b86409a80b680aa1c01d9f3137996fb842f714b7d3e3323711c3f01c33bcdc2"
+  },
+  {
+   "index": 4,
+   "name": "layer-0-projection",
+   "input": {
+    "layer": 0
+   },
+   "output": {
+    "past": {
+     "sha256": "40c99bafeda79d081adf933c3b14bbf9c8a47ade3b5f2d4014cd23ed3487e1b0",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -14315,
+      "max": 15203,
+      "mean": 1325,
+      "absMean": 11167
+     }
+    },
+    "present": {
+     "sha256": "ce9e067656e3da93b9986ea59433384aeb0572dc1618065c576852868fbe7020",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -16811,
+      "max": 16110,
+      "mean": 166,
+      "absMean": 11651
+     }
+    },
+    "future": {
+     "sha256": "c49a5a939b39cb1e73df6c04cd843dee871098aac2c344923587ce4359a3d045",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -16686,
+      "max": 15299,
+      "mean": 1187,
+      "absMean": 10651
+     }
+    },
+    "meanSquareEnergy": {
+     "past": 12793,
+     "present": 13908,
+     "future": 12452
+    },
+    "input": {
+     "sha256": "58e7874fbdb6a16c573da8085f87e95261dea590765662e8997e4a8d8de24bc4",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -13562,
+      "max": 19442,
+      "mean": 6412,
+      "absMean": 9117
+     }
+    },
+    "output": {
+     "sha256": "dce194175496ea5db12a9c84b3a2dce7d09653c29071cb95cc00c3f5cca0fae8",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -21807,
+      "max": 29824,
+      "mean": 11115,
+      "absMean": 16316
+     }
+    }
+   },
+   "prevHash": "5b86409a80b680aa1c01d9f3137996fb842f714b7d3e3323711c3f01c33bcdc2",
+   "hash": "701358e998fe8cdb48828a96b300a23226a1b5ea79cb4b022b803ee9e249dd2e"
+  },
+  {
+   "index": 5,
+   "name": "layer-0-output",
+   "input": {
+    "layer": 0
+   },
+   "output": {
+    "input": {
+     "sha256": "2a0124dc19877bea721837f573ecf2858d53235e6a22f4898d68a714fab66901",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -8901,
+      "max": 10895,
+      "mean": 2161,
+      "absMean": 3662
+     }
+    },
+    "output": {
+     "sha256": "dce194175496ea5db12a9c84b3a2dce7d09653c29071cb95cc00c3f5cca0fae8",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -21807,
+      "max": 29824,
+      "mean": 11115,
+      "absMean": 16316
+     }
+    }
+   },
+   "prevHash": "701358e998fe8cdb48828a96b300a23226a1b5ea79cb4b022b803ee9e249dd2e",
+   "hash": "f401405fa458a7d3eb5d90f0cdbfe08d66ec70e7e1841f8380db2e77eeb80bfc"
+  },
+  {
+   "index": 6,
+   "name": "layer-1-attention",
+   "input": {
+    "layer": 1
+   },
+   "output": {
+    "numHeads": 4,
+    "seqLen": 17,
+    "window": null,
+    "topK": 3,
+    "map": {
+     "sha256": "28e04d7ca7f6b8314d3b812711cc3b1fb02406e3d813b83dfa0a37b320684ee1",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       4,
+       17,
+       17
+      ],
+      "count": 1156,
+      "min": 0,
+      "max": 10000,
+      "mean": 588,
+      "absMean": 588
+     }
+    },
+    "heads": [
+     {
+      "head": 0,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5138
+         },
+         {
+          "key": 1,
+          "weight": 4862
+         }
+        ],
+        "entropy": 6928
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3582
+         },
+         {
+          "key": 1,
+          "weight": 3303
+         },
+         {
+          "key": 2,
+          "weight": 3116
+         }
+        ],
+        "entropy": 10970
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2719
+         },
+         {
+          "key": 1,
+          "weight": 2610
+         },
+         {
+          "key": 2,
+          "weight": 2402
+         }
+        ],
+        "entropy": 13838
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 1,
+          "weight": 2152
+         },
+         {
+          "key": 0,
+          "weight": 2093
+         },
+         {
+          "key": 2,
+          "weight": 2062
+         }
+        ],
+        "entropy": 16072
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 2,
+          "weight": 1795
+         },
+         {
+          "key": 1,
+          "weight": 1750
+         },
+         {
+          "key": 3,
+          "weight": 1722
+         }
+        ],
+        "entropy": 17899
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 3,
+          "weight": 1546
+         },
+         {
+          "key": 2,
+          "weight": 1502
+         },
+         {
+          "key": 4,
+          "weight": 1487
+         }
+        ],
+        "entropy": 19443
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 4,
+          "weight": 1355
+         },
+         {
+          "key": 3,
+          "weight": 1318
+         },
+         {
+          "key": 5,
+          "weight": 1305
+         }
+        ],
+        "entropy": 20780
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 5,
+          "weight": 1200
+         },
+         {
+          "key": 4,
+          "weight": 1166
+         },
+         {
+          "key": 0,
+          "weight": 1165
+         }
+        ],
+        "entropy": 21959
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1082
+         },
+         {
+          "key": 6,
+          "weight": 1062
+         },
+         {
+          "key": 1,
+          "weight": 1042
+         }
+        ],
+        "entropy": 23011
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 1,
+          "weight": 980
+         },
+         {
+          "key": 7,
+          "weight": 960
+         },
+         {
+          "key": 0,
+          "weight": 954
+         }
+        ],
+        "entropy": 23964
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 2,
+          "weight": 889
+         },
+         {
+          "key": 1,
+          "weight": 879
+         },
+         {
+          "key": 8,
+          "weight": 877
+         }
+        ],
+        "entropy": 24839
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 3,
+          "weight": 824
+         },
+         {
+          "key": 2,
+          "weight": 813
+         },
+         {
+          "key": 9,
+          "weight": 812
+         }
+        ],
+        "entropy": 25639
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 4,
+          "weight": 766
+         },
+         {
+          "key": 3,
+          "weight": 757
+         },
+         {
+          "key": 10,
+          "weight": 756
+         }
+        ],
+        "entropy": 26379
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 11,
+          "weight": 731
+         },
+         {
+          "key": 5,
+          "weight": 716
+         },
+         {
+          "key": 4,
+          "weight": 706
+         }
+        ],
+        "entropy": 27067
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 12,
+          "weight": 682
+         },
+         {
+          "key": 11,
+          "weight": 669
+         },
+         {
+          "key": 6,
+          "weight": 662
+         }
+        ],
+        "entropy": 27713
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 13,
+          "weight": 643
+         },
+         {
+          "key": 12,
+          "weight": 627
+         },
+         {
+          "key": 7,
+          "weight": 621
+         }
+        ],
+        "entropy": 28318
+       }
+      ]
+     },
+     {
+      "head": 1,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5033
+         },
+         {
+          "key": 1,
+          "weight": 4967
+         }
+        ],
+        "entropy": 6931
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3437
+         },
+         {
+          "key": 1,
+          "weight": 3305
+         },
+         {
+          "key": 2,
+          "weight": 3258
+         }
+        ],
+        "entropy": 10984
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2639
+         },
+         {
+          "key": 1,
+          "weight": 2528
+         },
+         {
+          "key": 2,
+          "weight": 2433
+         }
+        ],
+        "entropy": 13856
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2125
+         },
+         {
+          "key": 1,
+          "weight": 2079
+         },
+         {
+          "key": 2,
+          "weight": 1990
+         }
+        ],
+        "entropy": 16084
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 1,
+          "weight": 1754
+         },
+         {
+          "key": 0,
+          "weight": 1742
+         },
+         {
+          "key": 2,
+          "weight": 1715
+         }
+        ],
+        "entropy": 17907
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 2,
+          "weight": 1496
+         },
+         {
+          "key": 1,
+          "weight": 1483
+         },
+         {
+          "key": 3,
+          "weight": 1468
+         }
+        ],
+        "entropy": 19451
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 3,
+          "weight": 1308
+         },
+         {
+          "key": 2,
+          "weight": 1295
+         },
+         {
+          "key": 4,
+          "weight": 1284
+         }
+        ],
+        "entropy": 20787
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 4,
+          "weight": 1161
+         },
+         {
+          "key": 3,
+          "weight": 1150
+         },
+         {
+          "key": 5,
+          "weight": 1139
+         }
+        ],
+        "entropy": 21965
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 5,
+          "weight": 1041
+         },
+         {
+          "key": 0,
+          "weight": 1035
+         },
+         {
+          "key": 4,
+          "weight": 1032
+         }
+        ],
+        "entropy": 23019
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 0,
+          "weight": 941
+         },
+         {
+          "key": 6,
+          "weight": 939
+         },
+         {
+          "key": 1,
+          "weight": 938
+         }
+        ],
+        "entropy": 23972
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 1,
+          "weight": 878
+         },
+         {
+          "key": 2,
+          "weight": 866
+         },
+         {
+          "key": 7,
+          "weight": 865
+         }
+        ],
+        "entropy": 24840
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 2,
+          "weight": 811
+         },
+         {
+          "key": 3,
+          "weight": 801
+         },
+         {
+          "key": 8,
+          "weight": 800
+         }
+        ],
+        "entropy": 25641
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 3,
+          "weight": 756
+         },
+         {
+          "key": 4,
+          "weight": 748
+         },
+         {
+          "key": 9,
+          "weight": 745
+         }
+        ],
+        "entropy": 26382
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 4,
+          "weight": 709
+         },
+         {
+          "key": 5,
+          "weight": 700
+         },
+         {
+          "key": 10,
+          "weight": 698
+         }
+        ],
+        "entropy": 27072
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 5,
+          "weight": 664
+         },
+         {
+          "key": 11,
+          "weight": 654
+         },
+         {
+          "key": 6,
+          "weight": 653
+         }
+        ],
+        "entropy": 27718
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 6,
+          "weight": 613
+         },
+         {
+          "key": 7,
+          "weight": 608
+         },
+         {
+          "key": 5,
+          "weight": 607
+         }
+        ],
+        "entropy": 28328
+       }
+      ]
+     },
+     {
+      "head": 2,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 0,
+          "weight": 5070
+         },
+         {
+          "key": 1,
+          "weight": 4930
+         }
+        ],
+        "entropy": 6930
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 0,
+          "weight": 3413
+         },
+         {
+          "key": 1,
+          "weight": 3334
+         },
+         {
+          "key": 2,
+          "weight": 3253
+         }
+        ],
+        "entropy": 10984
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2578
+         },
+         {
+          "key": 1,
+          "weight": 2529
+         },
+         {
+          "key": 2,
+          "weight": 2479
+         }
+        ],
+        "entropy": 13860
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2077
+         },
+         {
+          "key": 1,
+          "weight": 2039
+         },
+         {
+          "key": 2,
+          "weight": 2008
+         }
+        ],
+        "entropy": 16090
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1746
+         },
+         {
+          "key": 1,
+          "weight": 1711
+         },
+         {
+          "key": 2,
+          "weight": 1686
+         }
+        ],
+        "entropy": 17912
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1507
+         },
+         {
+          "key": 1,
+          "weight": 1478
+         },
+         {
+          "key": 2,
+          "weight": 1454
+         }
+        ],
+        "entropy": 19452
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1324
+         },
+         {
+          "key": 1,
+          "weight": 1306
+         },
+         {
+          "key": 2,
+          "weight": 1285
+         }
+        ],
+        "entropy": 20786
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1170
+         },
+         {
+          "key": 1,
+          "weight": 1167
+         },
+         {
+          "key": 2,
+          "weight": 1155
+         }
+        ],
+        "entropy": 21963
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 2,
+          "weight": 1047
+         },
+         {
+          "key": 1,
+          "weight": 1046
+         },
+         {
+          "key": 0,
+          "weight": 1039
+         }
+        ],
+        "entropy": 23017
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 2,
+          "weight": 951
+         },
+         {
+          "key": 3,
+          "weight": 950
+         },
+         {
+          "key": 1,
+          "weight": 941
+         }
+        ],
+        "entropy": 23970
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 3,
+          "weight": 879
+         },
+         {
+          "key": 2,
+          "weight": 875
+         },
+         {
+          "key": 4,
+          "weight": 874
+         }
+        ],
+        "entropy": 24837
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 4,
+          "weight": 808
+         },
+         {
+          "key": 5,
+          "weight": 805
+         },
+         {
+          "key": 3,
+          "weight": 805
+         }
+        ],
+        "entropy": 25639
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 5,
+          "weight": 749
+         },
+         {
+          "key": 4,
+          "weight": 746
+         },
+         {
+          "key": 6,
+          "weight": 742
+         }
+        ],
+        "entropy": 26382
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 5,
+          "weight": 695
+         },
+         {
+          "key": 6,
+          "weight": 695
+         },
+         {
+          "key": 7,
+          "weight": 690
+         }
+        ],
+        "entropy": 27073
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 7,
+          "weight": 649
+         },
+         {
+          "key": 8,
+          "weight": 648
+         },
+         {
+          "key": 6,
+          "weight": 647
+         }
+        ],
+        "entropy": 27720
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 11,
+          "weight": 611
+         },
+         {
+          "key": 8,
+          "weight": 607
+         },
+         {
+          "key": 9,
+          "weight": 604
+         }
+        ],
+        "entropy": 28328
+       }
+      ]
+     },
+     {
+      "head": 3,
+      "queries": [
+       {
+        "query": 0,
+        "top": [
+         {
+          "key": 0,
+          "weight": 10000
+         }
+        ],
+        "entropy": 0
+       },
+       {
+        "query": 1,
+        "top": [
+         {
+          "key": 1,
+          "weight": 5020
+         },
+         {
+          "key": 0,
+          "weight": 4980
+         }
+        ],
+        "entropy": 6931
+       },
+       {
+        "query": 2,
+        "top": [
+         {
+          "key": 2,
+          "weight": 3353
+         },
+         {
+          "key": 1,
+          "weight": 3324
+         },
+         {
+          "key": 0,
+          "weight": 3323
+         }
+        ],
+        "entropy": 10986
+       },
+       {
+        "query": 3,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2512
+         },
+         {
+          "key": 3,
+          "weight": 2511
+         },
+         {
+          "key": 2,
+          "weight": 2490
+         }
+        ],
+        "entropy": 13863
+       },
+       {
+        "query": 4,
+        "top": [
+         {
+          "key": 0,
+          "weight": 2038
+         },
+         {
+          "key": 4,
+          "weight": 2001
+         },
+         {
+          "key": 1,
+          "weight": 1998
+         }
+        ],
+        "entropy": 16094
+       },
+       {
+        "query": 5,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1728
+         },
+         {
+          "key": 1,
+          "weight": 1684
+         },
+         {
+          "key": 5,
+          "weight": 1656
+         }
+        ],
+        "entropy": 17916
+       },
+       {
+        "query": 6,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1501
+         },
+         {
+          "key": 1,
+          "weight": 1462
+         },
+         {
+          "key": 2,
+          "weight": 1429
+         }
+        ],
+        "entropy": 19456
+       },
+       {
+        "query": 7,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1332
+         },
+         {
+          "key": 1,
+          "weight": 1300
+         },
+         {
+          "key": 2,
+          "weight": 1268
+         }
+        ],
+        "entropy": 20789
+       },
+       {
+        "query": 8,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1198
+         },
+         {
+          "key": 1,
+          "weight": 1172
+         },
+         {
+          "key": 2,
+          "weight": 1144
+         }
+        ],
+        "entropy": 21964
+       },
+       {
+        "query": 9,
+        "top": [
+         {
+          "key": 0,
+          "weight": 1087
+         },
+         {
+          "key": 1,
+          "weight": 1066
+         },
+         {
+          "key": 2,
+          "weight": 1044
+         }
+        ],
+        "entropy": 23014
+       },
+       {
+        "query": 10,
+        "top": [
+         {
+          "key": 0,
+          "weight": 993
+         },
+         {
+          "key": 1,
+          "weight": 978
+         },
+         {
+          "key": 2,
+          "weight": 960
+         }
+        ],
+        "entropy": 23964
+       },
+       {
+        "query": 11,
+        "top": [
+         {
+          "key": 0,
+          "weight": 914
+         },
+         {
+          "key": 1,
+          "weight": 904
+         },
+         {
+          "key": 2,
+          "weight": 890
+         }
+        ],
+        "entropy": 24830
+       },
+       {
+        "query": 12,
+        "top": [
+         {
+          "key": 0,
+          "weight": 838
+         },
+         {
+          "key": 1,
+          "weight": 837
+         },
+         {
+          "key": 2,
+          "weight": 829
+         }
+        ],
+        "entropy": 25628
+       },
+       {
+        "query": 13,
+        "top": [
+         {
+          "key": 1,
+          "weight": 774
+         },
+         {
+          "key": 2,
+          "weight": 774
+         },
+         {
+          "key": 3,
+          "weight": 766
+         }
+        ],
+        "entropy": 26368
+       },
+       {
+        "query": 14,
+        "top": [
+         {
+          "key": 3,
+          "weight": 720
+         },
+         {
+          "key": 2,
+          "weight": 720
+         },
+         {
+          "key": 4,
+          "weight": 713
+         }
+        ],
+        "entropy": 27059
+       },
+       {
+        "query": 15,
+        "top": [
+         {
+          "key": 3,
+          "weight": 674
+         },
+         {
+          "key": 4,
+          "weight": 673
+         },
+         {
+          "key": 5,
+          "weight": 667
+         }
+        ],
+        "entropy": 27706
+       },
+       {
+        "query": 16,
+        "top": [
+         {
+          "key": 5,
+          "weight": 630
+         },
+         {
+          "key": 4,
+          "weight": 630
+         },
+         {
+          "key": 6,
+          "weight": 624
+         }
+        ],
+        "entropy": 28317
+       }
+      ]
+     }
+    ],
+    "output": {
+     "sha256": "87abc7492a4498c5b30fec7cfdcc88e8b3b4437c0ee6976522b6bdce1f4515ea",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -9604,
+      "max": 9446,
+      "mean": 4320,
+      "absMean": 6581
+     }
+    }
+   },
+   "prevHash": "f401405fa458a7d3eb5d90f0cdbfe08d66ec70e7e1841f8380db2e77eeb80bfc",
+   "hash": "d789b0ab77647a261a30af375f4c8f006f9e80e5554355ea1df54fd9533d69df"
+  },
+  {
+   "index": 7,
+   "name": "layer-1-projection",
+   "input": {
+    "layer": 1
+   },
+   "output": {
+    "past": {
+     "sha256": "d825a8c4da20c069901f38bd3e458e74e027c461d01083b75f0aa4007f013dff",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -46413,
+      "max": 47607,
+      "mean": -3897,
+      "absMean": 36922
+     }
+    },
+    "present": {
+     "sha256": "b3fa42c6d3055f8ccbb3ec9adab54c68a15849be5f4179019c895ecd67f9c3f3",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -48089,
+      "max": 45095,
+      "mean": -2607,
+      "absMean": 34196
+     }
+    },
+    "future": {
+     "sha256": "fc1acd1e046f6f8093735160e6a3a0ca8ff32400bf0864b2cd219b815d08f36e",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       16
+      ],
+      "count": 272,
+      "min": -46258,
+      "max": 48678,
+      "mean": 9552,
+      "absMean": 38058
+     }
+    },
+    "meanSquareEnergy": {
+     "past": 143187,
+     "present": 123095,
+     "future": 146646
+    },
+    "input": {
+     "sha256": "141207987146135345b49861a92516e853b9e3d85b40cac3c1f034c9967564fb",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -36538,
+      "max": 44329,
+      "mean": 18709,
+      "absMean": 28044
+     }
+    },
+    "output": {
+     "sha256": "3d55bdd8acb0ebff2abd450f58c0691cb1e794a9ab6717217bfd757bd3bbc9eb",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -63348,
+      "max": 75730,
+      "mean": 31800,
+      "absMean": 49642
+     }
+    }
+   },
+   "prevHash": "d789b0ab77647a261a30af375f4c8f006f9e80e5554355ea1df54fd9533d69df",
+   "hash": "b88d9a8a7d9bbd39da6acb7f941f19a65e8a1411f0eada121804230d42992ff6"
+  },
+  {
+   "index": 8,
+   "name": "layer-1-output",
+   "input": {
+    "layer": 1
+   },
+   "output": {
+    "input": {
+     "sha256": "dce194175496ea5db12a9c84b3a2dce7d09653c29071cb95cc00c3f5cca0fae8",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -21807,
+      "max": 29824,
+      "mean": 11115,
+      "absMean": 16316
+     }
+    },
+    "output": {
+     "sha256": "3d55bdd8acb0ebff2abd450f58c0691cb1e794a9ab6717217bfd757bd3bbc9eb",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -63348,
+      "max": 75730,
+      "mean": 31800,
+      "absMean": 49642
+     }
+    }
+   },
+   "prevHash": "b88d9a8a7d9bbd39da6acb7f941f19a65e8a1411f0eada121804230d42992ff6",
+   "hash": "fa8a282554b8ba64a6b77fed66ec89d74d92be917bf9a230487dff3c77338ea0"
+  },
+  {
+   "index": 9,
+   "name": "final-norm",
+   "input": null,
+   "output": {
+    "output": {
+     "sha256": "85bc08039f504d6afd5d9864437dcc5efa08eb263c470df9f1e978be18de0c55",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -12223,
+      "max": 14156,
+      "mean": 6415,
+      "absMean": 10000
+     }
+    }
+   },
+   "prevHash": "fa8a282554b8ba64a6b77fed66ec89d74d92be917bf9a230487dff3c77338ea0",
+   "hash": "25af407b019639119e132bbe8bfbdf2511404e20722ac77f98b39c44eb4f8eb6"
+  },
+  {
+   "index": 10,
+   "name": "state-update",
+   "input": {
+    "mode": "token",
+    "timeIds": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     14,
+     14,
+     14,
+     14,
+     14,
+     15,
+     15,
+     15,
+     15,
+     15,
+     16
+    ]
+   },
+   "output": {
+    "statesPerPosition": {
+     "sha256": "37b151b54934e83c4f6e59920a16cc72ebbc5f707bc0052a7d71df1ff0fee734",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       17,
+       32
+      ],
+      "count": 544,
+      "min": -9921,
+      "max": 9948,
+      "mean": 576,
+      "absMean": 9431
+     }
+    },
+    "finalState": {
+     "sha256": "8c7ee67050910b10af9923f174a6b5dcedf23cfe92dd9c928b6b20d7f9e8e984",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       32
+      ],
+      "count": 32,
+      "min": -9764,
+      "max": 9764,
+      "mean": 591,
+      "absMean": 9406
+     }
+    },
+    "finalStateValues": [
+     -9326,
+     9532,
+     -9566,
+     -9514,
+     9614,
+     9748,
+     9378,
+     -9738,
+     9572,
+     -9725,
+     -9484,
+     -9292,
+     -9764,
+     -9662,
+     -9633,
+     9161,
+     9319,
+     9059,
+     9315,
+     -9670,
+     9053,
+     -9457,
+     9742,
+     9328,
+     -9693,
+     9659,
+     9664,
+     9211,
+     -7346,
+     8840,
+     9764,
+     -9165
+    ],
+    "output": {
+     "sha256": "7ee5d5f09bd0e0bb6ebfe3fcd8cabf2a615ab40471d0c4efaf5e0fdb733eb13a",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       1,
+       17,
+       64
+      ],
+      "count": 1088,
+      "min": -21888,
+      "max": 24351,
+      "mean": 11411,
+      "absMean": 18010
+     }
+    },
+    "prevState": null
+   },
+   "prevHash": "25af407b019639119e132bbe8bfbdf2511404e20722ac77f98b39c44eb4f8eb6",
+   "hash": "55a6de4d222d91cd41f1a4a559154d5305b1a48b2476c32287946a8e1909c6e3"
+  },
+  {
+   "index": 11,
+   "name": "logits",
+   "input": {
+    "seqLen": 17
+   },
+   "output": {
+    "logits": {
+     "sha256": "05a88a88e64349c8e343fad5b4284766d57285de6ca947f1e38e200a795b5a25",
+     "decimals": 4,
+     "summary": {
+      "shape": [
+       17,
+       49152
+      ],
+      "count": 835584,
+      "min": -45018,
+      "max": 38558,
+      "mean": -30836,
+      "absMean": 31124
+     }
+    },
+    "argmaxPerPosition": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "lastPositionTopK": [
+     {
+      "tokenId": 30,
+      "logProb": -49673
+     },
+     {
+      "tokenId": 28,
+      "logProb": -49947
+     },
+     {
+      "tokenId": 281,
+      "logProb": -52493
+     },
+     {
+      "tokenId": 282,
+      "logProb": -53156
+     },
+     {
+      "tokenId": 335,
+      "logProb": -53716
+     }
+    ]
+   },
+   "prevHash": "55a6de4d222d91cd41f1a4a559154d5305b1a48b2476c32287946a8e1909c6e3",
+   "hash": "1015183c4ff21652ca7486fc5d0f83425a4f993a243ec50581d95abd277e7267"
+  },
+  {
+   "index": 12,
+   "name": "causality",
+   "input": {
+    "method": "leave-one-event-out"
+   },
+   "output": {
+    "ranking": [
+     "rain",
+     "road"
+    ],
+    "contributions": [
+     {
+      "id": "rain",
+      "index": 0,
+      "timeId": 12,
+      "influence": 0,
+      "normalizedInfluence": 6948,
+      "stateL2": 3,
+      "predictionChanged": false
+     },
+     {
+      "id": "road",
+      "index": 1,
+      "timeId": 14,
+      "influence": 0,
+      "normalizedInfluence": 3052,
+      "stateL2": 1,
+      "predictionChanged": false
+     }
+    ],
+    "note": "Model sensitivity under intervention; not proof of real-world causality."
+   },
+   "prevHash": "1015183c4ff21652ca7486fc5d0f83425a4f993a243ec50581d95abd277e7267",
+   "hash": "3c7df788b4d6d15ced064423932c684f250c061169d2ff0801868d1633a64223"
+  },
+  {
+   "index": 13,
+   "name": "output",
+   "input": {
+    "operation": "manipulate_time"
+   },
+   "output": {
+    "operation": "manipulate_time",
+    "outputTokenIds": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "outputText": "............",
+    "result": {
+     "simulation": true,
+     "description": "Simulating alteration of river: The river rose. with {\"operations\": [\"shift\"], \"shift\": 2}",
+     "note": "Counterfactual simulation only; real events and the stored timeline are unchanged.",
+     "event": {
+      "id": "river",
+      "name": null,
+      "input_index": 1,
+      "time": 13,
+      "time_id": 13,
+      "text": "The river rose."
+     },
+     "alteration": {
+      "operations": [
+       "shift"
+      ],
+      "shift": 2
+     },
+     "no_op": false,
+     "factual": {
+      "timeline": [
+       {
+        "id": "rain",
+        "name": null,
+        "input_index": 0,
+        "time": 12,
+        "time_id": 12,
+        "text": "Heavy rain fell."
+       },
+       {
+        "id": "river",
+        "name": null,
+        "input_index": 1,
+        "time": 13,
+        "time_id": 13,
+        "text": "The river rose."
+       },
+       {
+        "id": "road",
+        "name": null,
+        "input_index": 2,
+        "time": 14,
+        "time_id": 14,
+        "text": "The road closed."
+       }
+      ],
+      "prediction": {
+       "text": "............",
+       "token_ids": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+       ],
+       "ended_with_eos": false,
+       "time_id": 15,
+       "tense": 2,
+       "method": "greedy",
+       "log_probability": {
+        "q": -594083,
+        "decimals": 4
+       },
+       "mean_log_probability": {
+        "q": -49507,
+        "decimals": 4
+       },
+       "score": {
+        "q": 71,
+        "decimals": 4
+       },
+       "token_log_probabilities": [
+        {
+         "q": -49564,
+         "decimals": 4
+        },
+        {
+         "q": -49511,
+         "decimals": 4
+        },
+        {
+         "q": -49508,
+         "decimals": 4
+        },
+        {
+         "q": -49506,
+         "decimals": 4
+        },
+        {
+         "q": -49504,
+         "decimals": 4
+        },
+        {
+         "q": -49502,
+         "decimals": 4
+        },
+        {
+         "q": -49501,
+         "decimals": 4
+        },
+        {
+         "q": -49500,
+         "decimals": 4
+        },
+        {
+         "q": -49498,
+         "decimals": 4
+        },
+        {
+         "q": -49497,
+         "decimals": 4
+        },
+        {
+         "q": -49496,
+         "decimals": 4
+        },
+        {
+         "q": -49496,
+         "decimals": 4
+        }
+       ]
+      },
+      "predictions": [
+       {
+        "text": "............",
+        "token_ids": [
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30
+        ],
+        "ended_with_eos": false,
+        "time_id": 15,
+        "tense": 2,
+        "method": "greedy",
+        "log_probability": {
+         "q": -594083,
+         "decimals": 4
+        },
+        "mean_log_probability": {
+         "q": -49507,
+         "decimals": 4
+        },
+        "score": {
+         "q": 71,
+         "decimals": 4
+        },
+        "token_log_probabilities": [
+         {
+          "q": -49564,
+          "decimals": 4
+         },
+         {
+          "q": -49511,
+          "decimals": 4
+         },
+         {
+          "q": -49508,
+          "decimals": 4
+         },
+         {
+          "q": -49506,
+          "decimals": 4
+         },
+         {
+          "q": -49504,
+          "decimals": 4
+         },
+         {
+          "q": -49502,
+          "decimals": 4
+         },
+         {
+          "q": -49501,
+          "decimals": 4
+         },
+         {
+          "q": -49500,
+          "decimals": 4
+         },
+         {
+          "q": -49498,
+          "decimals": 4
+         },
+         {
+          "q": -49497,
+          "decimals": 4
+         },
+         {
+          "q": -49496,
+          "decimals": 4
+         },
+         {
+          "q": -49496,
+          "decimals": 4
+         }
+        ]
+       }
+      ],
+      "candidate_predictions": [],
+      "next_token_alternatives": [
+       {
+        "text": ".",
+        "token_id": 30,
+        "probability": {
+         "q": 70,
+         "decimals": 4
+        },
+        "time_id": 15,
+        "tense": 2
+       },
+       {
+        "text": ",",
+        "token_id": 28,
+        "probability": {
+         "q": 68,
+         "decimals": 4
+        },
+        "time_id": 15,
+        "tense": 2
+       },
+       {
+        "text": " in",
+        "token_id": 281,
+        "probability": {
+         "q": 53,
+         "decimals": 4
+        },
+        "time_id": 15,
+        "tense": 2
+       }
+      ],
+      "context": [
+       {
+        "id": "rain",
+        "name": null,
+        "input_index": 0,
+        "time": 12,
+        "time_id": 12,
+        "text": "Heavy rain fell.",
+        "index": 0,
+        "tense": 0,
+        "tense_name": "past"
+       },
+       {
+        "id": "river",
+        "name": null,
+        "input_index": 1,
+        "time": 13,
+        "time_id": 13,
+        "text": "The river rose.",
+        "index": 1,
+        "tense": 0,
+        "tense_name": "past"
+       },
+       {
+        "id": "road",
+        "name": null,
+        "input_index": 2,
+        "time": 14,
+        "time_id": 14,
+        "text": "The road closed.",
+        "index": 2,
+        "tense": 1,
+        "tense_name": "present"
+       }
+      ],
+      "future_time_id": 15,
+      "future_tense": 2
+     },
+     "counterfactual": {
+      "timeline": [
+       {
+        "id": "rain",
+        "name": null,
+        "input_index": 0,
+        "time": 12,
+        "time_id": 12,
+        "text": "Heavy rain fell."
+       },
+       {
+        "id": "road",
+        "name": null,
+        "input_index": 2,
+        "time": 14,
+        "time_id": 14,
+        "text": "The road closed."
+       },
+       {
+        "id": "river",
+        "name": null,
+        "input_index": 1,
+        "time": 15,
+        "time_id": 15,
+        "text": "The river rose."
+       }
+      ],
+      "prediction": {
+       "text": "............",
+       "token_ids": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+       ],
+       "ended_with_eos": false,
+       "time_id": 16,
+       "tense": 2,
+       "method": "greedy",
+       "log_probability": {
+        "q": -595350,
+        "decimals": 4
+       },
+       "mean_log_probability": {
+        "q": -49613,
+        "decimals": 4
+       },
+       "score": {
+        "q": 70,
+        "decimals": 4
+       },
+       "token_log_probabilities": [
+        {
+         "q": -49673,
+         "decimals": 4
+        },
+        {
+         "q": -49617,
+         "decimals": 4
+        },
+        {
+         "q": -49614,
+         "decimals": 4
+        },
+        {
+         "q": -49612,
+         "decimals": 4
+        },
+        {
+         "q": -49610,
+         "decimals": 4
+        },
+        {
+         "q": -49608,
+         "decimals": 4
+        },
+        {
+         "q": -49606,
+         "decimals": 4
+        },
+        {
+         "q": -49605,
+         "decimals": 4
+        },
+        {
+         "q": -49603,
+         "decimals": 4
+        },
+        {
+         "q": -49602,
+         "decimals": 4
+        },
+        {
+         "q": -49601,
+         "decimals": 4
+        },
+        {
+         "q": -49600,
+         "decimals": 4
+        }
+       ]
+      },
+      "predictions": [
+       {
+        "text": "............",
+        "token_ids": [
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30,
+         30
+        ],
+        "ended_with_eos": false,
+        "time_id": 16,
+        "tense": 2,
+        "method": "greedy",
+        "log_probability": {
+         "q": -595350,
+         "decimals": 4
+        },
+        "mean_log_probability": {
+         "q": -49613,
+         "decimals": 4
+        },
+        "score": {
+         "q": 70,
+         "decimals": 4
+        },
+        "token_log_probabilities": [
+         {
+          "q": -49673,
+          "decimals": 4
+         },
+         {
+          "q": -49617,
+          "decimals": 4
+         },
+         {
+          "q": -49614,
+          "decimals": 4
+         },
+         {
+          "q": -49612,
+          "decimals": 4
+         },
+         {
+          "q": -49610,
+          "decimals": 4
+         },
+         {
+          "q": -49608,
+          "decimals": 4
+         },
+         {
+          "q": -49606,
+          "decimals": 4
+         },
+         {
+          "q": -49605,
+          "decimals": 4
+         },
+         {
+          "q": -49603,
+          "decimals": 4
+         },
+         {
+          "q": -49602,
+          "decimals": 4
+         },
+         {
+          "q": -49601,
+          "decimals": 4
+         },
+         {
+          "q": -49600,
+          "decimals": 4
+         }
+        ]
+       }
+      ],
+      "candidate_predictions": [],
+      "next_token_alternatives": [
+       {
+        "text": ".",
+        "token_id": 30,
+        "probability": {
+         "q": 70,
+         "decimals": 4
+        },
+        "time_id": 16,
+        "tense": 2
+       },
+       {
+        "text": ",",
+        "token_id": 28,
+        "probability": {
+         "q": 68,
+         "decimals": 4
+        },
+        "time_id": 16,
+        "tense": 2
+       },
+       {
+        "text": " in",
+        "token_id": 281,
+        "probability": {
+         "q": 53,
+         "decimals": 4
+        },
+        "time_id": 16,
+        "tense": 2
+       }
+      ],
+      "context": [
+       {
+        "id": "rain",
+        "name": null,
+        "input_index": 0,
+        "time": 12,
+        "time_id": 12,
+        "text": "Heavy rain fell.",
+        "index": 0,
+        "tense": 0,
+        "tense_name": "past"
+       },
+       {
+        "id": "road",
+        "name": null,
+        "input_index": 2,
+        "time": 14,
+        "time_id": 14,
+        "text": "The road closed.",
+        "index": 1,
+        "tense": 0,
+        "tense_name": "past"
+       },
+       {
+        "id": "river",
+        "name": null,
+        "input_index": 1,
+        "time": 15,
+        "time_id": 15,
+        "text": "The river rose.",
+        "index": 2,
+        "tense": 1,
+        "tense_name": "present"
+       }
+      ],
+      "future_time_id": 16,
+      "future_tense": 2
+     },
+     "difference": {
+      "prediction_changed": false,
+      "factual_prediction": "............",
+      "counterfactual_prediction": "............",
+      "state_delta": [
+       {
+        "q": -15,
+        "decimals": 4
+       },
+       {
+        "q": -4,
+        "decimals": 4
+       },
+       {
+        "q": 77,
+        "decimals": 4
+       },
+       {
+        "q": -3,
+        "decimals": 4
+       },
+       {
+        "q": -63,
+        "decimals": 4
+       },
+       {
+        "q": -41,
+        "decimals": 4
+       },
+       {
+        "q": 19,
+        "decimals": 4
+       },
+       {
+        "q": -5,
+        "decimals": 4
+       },
+       {
+        "q": -52,
+        "decimals": 4
+       },
+       {
+        "q": 43,
+        "decimals": 4
+       },
+       {
+        "q": 54,
+        "decimals": 4
+       },
+       {
+        "q": 84,
+        "decimals": 4
+       },
+       {
+        "q": 19,
+        "decimals": 4
+       },
+       {
+        "q": 62,
+        "decimals": 4
+       },
+       {
+        "q": 47,
+        "decimals": 4
+       },
+       {
+        "q": -95,
+        "decimals": 4
+       },
+       {
+        "q": -45,
+        "decimals": 4
+       },
+       {
+        "q": -88,
+        "decimals": 4
+       },
+       {
+        "q": 19,
+        "decimals": 4
+       },
+       {
+        "q": 21,
+        "decimals": 4
+       },
+       {
+        "q": 80,
+        "decimals": 4
+       },
+       {
+        "q": 37,
+        "decimals": 4
+       },
+       {
+        "q": -2,
+        "decimals": 4
+       },
+       {
+        "q": 10,
+        "decimals": 4
+       },
+       {
+        "q": 34,
+        "decimals": 4
+       },
+       {
+        "q": -63,
+        "decimals": 4
+       },
+       {
+        "q": -59,
+        "decimals": 4
+       },
+       {
+        "q": -70,
+        "decimals": 4
+       },
+       {
+        "q": 89,
+        "decimals": 4
+       },
+       {
+        "q": 9,
+        "decimals": 4
+       },
+       {
+        "q": -27,
+        "decimals": 4
+       },
+       {
+        "q": -7,
+        "decimals": 4
+       }
+      ],
+      "state_l2": {
+       "q": 289,
+       "decimals": 4
+      },
+      "future_js_divergence": {
+       "q": 0,
+       "decimals": 4
+      },
+      "mean_future_js_divergence": {
+       "q": 0,
+       "decimals": 4
+      },
+      "candidate_changes": [],
+      "step_divergence": [
+       {
+        "id": "rain",
+        "index": 0,
+        "status": "present",
+        "factual_time_id": 12,
+        "counterfactual_time_id": 12,
+        "representation_l2": {
+         "q": 0,
+         "decimals": 4
+        },
+        "state_l2": {
+         "q": 0,
+         "decimals": 4
+        },
+        "surprisal_delta": {
+         "q": 0,
+         "decimals": 4
+        }
+       },
+       {
+        "id": "river",
+        "index": 1,
+        "status": "present",
+        "factual_time_id": 13,
+        "counterfactual_time_id": 15,
+        "representation_l2": {
+         "q": 2641,
+         "decimals": 4
+        },
+        "state_l2": {
+         "q": 421,
+         "decimals": 4
+        },
+        "surprisal_delta": {
+         "q": 44,
+         "decimals": 4
+        }
+       },
+       {
+        "id": "road",
+        "index": 2,
+        "status": "present",
+        "factual_time_id": 14,
+        "counterfactual_time_id": 14,
+        "representation_l2": {
+         "q": 33,
+         "decimals": 4
+        },
+        "state_l2": {
+         "q": 1,
+         "decimals": 4
+        },
+        "surprisal_delta": {
+         "q": 0,
+         "decimals": 4
+        }
+       }
+      ],
+      "future_step_divergence": [
+       {
+        "generation_step": 0,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49564,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49673,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 1,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49511,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49617,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 2,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49508,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49614,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 3,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49506,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49612,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 4,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49504,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49610,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 5,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49502,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49608,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 6,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49501,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49606,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 7,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49500,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49605,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 8,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49498,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49603,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 9,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49497,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49602,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 10,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49496,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49601,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       },
+       {
+        "generation_step": 11,
+        "reference_token_id": 30,
+        "reference_token": ".",
+        "js_divergence": {
+         "q": 0,
+         "decimals": 4
+        },
+        "factual_log_probability": {
+         "q": -49496,
+         "decimals": 4
+        },
+        "counterfactual_log_probability": {
+         "q": -49600,
+         "decimals": 4
+        },
+        "counterfactual_generated_token_id": 30
+       }
+      ]
+     },
+     "model": {
+      "checkpoint": "runs/tiny_cpu/checkpoints/step_0000060.pt",
+      "checkpoint_step": 60,
+      "trained": true,
+      "tokenizer": "HuggingFaceTB/SmolLM2-135M",
+      "warning": null
+     }
+    }
+   },
+   "prevHash": "3c7df788b4d6d15ced064423932c684f250c061169d2ff0801868d1633a64223",
+   "hash": "a7dee57d87f65a03ce540d9d25917fe62783863c8af68c363e7a842d62c2be07"
+  }
+ ],
+ "rootHash": "a7dee57d87f65a03ce540d9d25917fe62783863c8af68c363e7a842d62c2be07"
+}
